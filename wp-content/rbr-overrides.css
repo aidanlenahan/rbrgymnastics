@@ -1,0 +1,32 @@
+/* Hand-written fixes on top of the WordPress export. Loaded last on every page. */
+
+/* Body links: the theme teal (#1b9c85) is 3.4:1 on white and the block-editor blue (#0693e3) is 3.3:1.
+   #147a68 is the same teal, darkened to 5.2:1. Buttons keep their own colors. */
+.entry-content a:not(.wp-block-button__link):not(.uagb-buttons-repeater) {
+  color: #147a68;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.entry-content a:not(.wp-block-button__link):not(.uagb-buttons-repeater):hover {
+  color: #0f172a;
+}
+
+/* Dark mode (wp-dark-mode plugin): lighter teal, 7.6:1 on the dark background. */
+html.wp-dark-mode-active .entry-content a:not(.wp-block-button__link):not(.uagb-buttons-repeater) {
+  color: #5cc8b4;
+}
+html.wp-dark-mode-active .entry-content a:not(.wp-block-button__link):not(.uagb-buttons-repeater):hover {
+  color: #ffffff;
+}
+
+/* About page: the text block had no side padding and ran ~150 characters per line. */
+.page-id-1324 .entry-content p {
+  max-width: calc(68ch + 2.5rem);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+  box-sizing: border-box;
+}
+
+.entry-content p { text-wrap: pretty; }
